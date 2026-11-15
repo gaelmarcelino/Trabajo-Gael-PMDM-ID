@@ -1,21 +1,44 @@
-import { Link } from 'react-router'
+
+import { Link, NavLink } from 'react-router'
+
 function Cabecera() {
   return (
     <header className="cabecera">
-      <a className="logo-teitos" href="#inicio">
+      <Link className="logo-teitos" to="/">
         Teitos
-      </a>
+      </Link>
 
       <nav className="navegacion" aria-label="Navegación principal">
-        <a className="enlace-activo" href="#inicio">Inicio</a>
-        <a href="#buscar">Buscar vivienda</a>
-        <a href="#convocatorias">Convocatorias</a>
-        <a href="#solicitud">Mi solicitud</a>
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) => isActive ? 'enlace-activo' : ''}
+        >
+          Inicio
+        </NavLink>
+
+        <NavLink
+          to="/viviendas"
+          className={({ isActive }) => isActive ? 'enlace-activo' : ''}
+        >
+          Buscar vivienda
+        </NavLink>
+
+        <Link to="/#convocatorias">
+          Convocatorias
+        </Link>
+
+        <NavLink
+          to="/mi-solicitud"
+          className={({ isActive }) => isActive ? 'enlace-activo' : ''}
+        >
+          Mi solicitud
+        </NavLink>
       </nav>
 
       <Link className="boton boton-principal" to="/viviendas">
-  Buscar vivienda
-</Link>
+        Buscar vivienda
+      </Link>
     </header>
   )
 }
