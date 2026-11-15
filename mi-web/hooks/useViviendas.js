@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from 'react'
-import { API_URL } from '../api/config'
+import { obtenerViviendas } from '../api/solicitudes'
 
 export function useViviendas() {
   const [viviendas, setViviendas] = useState([])
@@ -12,13 +13,7 @@ export function useViviendas() {
         setLoading(true)
         setError(null)
 
-        const response = await fetch(`${API_URL}/viviendas`)
-
-        if (!response.ok) {
-          throw new Error('No se pudieron cargar las viviendas')
-        }
-
-        const data = await response.json()
+        const data = await obtenerViviendas()
         setViviendas(data)
       } catch (err) {
         setError(err.message)

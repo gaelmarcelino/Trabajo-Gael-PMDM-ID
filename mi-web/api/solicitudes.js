@@ -83,3 +83,13 @@ export async function eliminarSolicitud(id) {
   return true
 }
 
+export async function obtenerViviendasConSenal(signal) {
+  const respuesta = await fetch(`${API_URL}/viviendas`, { signal })
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar las viviendas')
+  }
+
+  return respuesta.json()
+}
+

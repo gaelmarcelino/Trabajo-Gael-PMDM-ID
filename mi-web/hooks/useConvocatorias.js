@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from 'react'
-import { API_URL } from '../api/config'
+import { obtenerConvocatorias } from '../api/solicitudes'
 
 export function useConvocatorias() {
   const [convocatorias, setConvocatorias] = useState([])
@@ -7,14 +8,7 @@ export function useConvocatorias() {
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    fetch(`${API_URL}/convocatorias`)
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar las convocatorias')
-        }
-
-        return respuesta.json()
-      })
+    obtenerConvocatorias()
       .then((datos) => {
         setConvocatorias(datos)
         setError(false)
