@@ -1,16 +1,53 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Teitos - Portal de Alquiler Asequible
 
-Currently, two official plugins are available:
+Para ejecutar el proyecto es necesario tener instalados:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js
+- npm
 
-## React Compiler
+## Instalación y ejecución
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Descargar el proyecto desde GitHub o descomprimir el ZIP.
 
-## Expanding the Oxlint configuration
+2. Abrir una terminal dentro de la carpeta `mi-web`, donde está el archivo `package.json`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+4. Restaurar la base de datos original:
+
+```bash
+npm run reset-datos
+```
+
+5. Iniciar la aplicación React y el servidor de datos:
+
+```bash
+npm start
+```
+
+6. Abrir el navegador en:
+
+http://localhost:5173
+
+El servidor de datos se ejecuta en:
+
+http://localhost:3001
+
+## Funcionamiento
+
+La aplicación permite buscar viviendas, consultar convocatorias, ver detalles de las viviendas y realizar solicitudes.
+
+También permite consultar, modificar y retirar solicitudes.
+
+- El comando `npm run reset-datos` restaura la base de datos y elimina las solicitudes de prueba.
+
+Para detener la aplicación, pulsar `Ctrl + C`.
+
+
+
+
