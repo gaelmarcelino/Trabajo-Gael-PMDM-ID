@@ -1,0 +1,215 @@
+
+.pagina-mi-solicitud {
+  min-height: 100vh;
+  padding: 45px 20px 80px;
+  background: #f3f7f5;
+  color: #17324d;
+}
+
+.contenedor-mi-solicitud {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.encabezado-mi-solicitud {
+  margin-bottom: 30px;
+}
+
+.encabezado-mi-solicitud h1 {
+  font-size: 36px;
+  margin: 8px 0;
+  color: #17324d;
+}
+
+.encabezado-mi-solicitud p {
+  color: #637587;
+}
+
+.etiqueta-mi-solicitud {
+  color: #287e68;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tarjeta-mi-solicitud {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #e2eae6;
+  box-shadow: 0 5px 22px rgba(20, 50, 60, 0.05);
+  margin-bottom: 24px;
+}
+
+.tarjeta-mi-solicitud h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.buscar-mi-solicitud {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+}
+
+.campo-mi-solicitud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buscar-mi-solicitud .campo-mi-solicitud {
+  flex: 1;
+}
+
+.campo-mi-solicitud label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.campo-mi-solicitud input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #cbd8d2;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  color: #17324d;
+  box-sizing: border-box;
+}
+
+.campo-mi-solicitud input:disabled {
+  background: #f1f4f3;
+}
+
+.campo-mi-solicitud input:focus-visible {
+  outline: 3px solid #8dd3bf;
+  outline-offset: 2px;
+}
+
+.grid-mi-solicitud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.info-mi-solicitud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.info-mi-solicitud span {
+  background: #eaf4f0;
+  color: #216c58;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.lista-viviendas-mi-solicitud {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.lista-viviendas-mi-solicitud li {
+  background: #f5f8f7;
+  border: 1px solid #e0eae5;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.acciones-mi-solicitud {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.boton-mi-solicitud {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  background: #247a63;
+  color: white;
+}
+
+.boton-mi-solicitud:hover {
+  background: #195c4b;
+}
+
+.boton-mi-solicitud:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton-peligro-mi-solicitud {
+  background: #fff;
+  border: 1px solid #c74747;
+  color: #a62d2d;
+}
+
+.boton-peligro-mi-solicitud:hover {
+  background: #fff1f1;
+}
+
+.boton-mi-solicitud:focus-visible {
+  outline: 3px solid #17324d;
+  outline-offset: 3px;
+}
+
+.mensaje-mi-solicitud {
+  padding: 14px;
+  border-radius: 9px;
+  margin: 15px 0;
+}
+
+.error-mi-solicitud {
+  background: #fff0f0;
+  color: #9c2929;
+}
+
+.exito-mi-solicitud {
+  background: #eaf7ef;
+  color: #206747;
+}
+
+@media (max-width: 600px) {
+  .pagina-mi-solicitud {
+    padding: 25px 12px;
+  }
+
+  .tarjeta-mi-solicitud {
+    padding: 20px;
+  }
+
+  .grid-mi-solicitud {
+    grid-template-columns: 1fr;
+  }
+
+  .buscar-mi-solicitud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acciones-mi-solicitud {
+    flex-direction: column;
+  }
+
+  .acciones-mi-solicitud button {
+    width: 100%;
+  }
+
+  .encabezado-mi-solicitud h1 {
+    font-size: 29px;
+  }
+}

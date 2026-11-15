@@ -1,5 +1,8 @@
 
+import { Link } from 'react-router'
 import { useState } from 'react'
+import './MiSolicitud.css'
+
 import {
   obtenerSolicitud,
   obtenerConvocatorias,
@@ -11,6 +14,7 @@ export default function MiSolicitud() {
   const [id, setId] = useState(
     () => localStorage.getItem('teitosSolicitudId') || ''
   )
+
   const [solicitud, setSolicitud] = useState(null)
   const [puedeModificar, setPuedeModificar] = useState(false)
   const [error, setError] = useState('')
@@ -47,7 +51,11 @@ export default function MiSolicitud() {
 
       setSolicitud(resultado)
       setPuedeModificar(abierta)
-      localStorage.setItem('teitosSolicitudId', String(resultado.id))
+
+      localStorage.setItem(
+        'teitosSolicitudId',
+        String(resultado.id)
+      )
     } catch (e) {
       setError(e.message)
     } finally {
@@ -118,9 +126,11 @@ export default function MiSolicitud() {
 
     try {
       await eliminarSolicitud(solicitud.id)
+
       setSolicitud(null)
       setId('')
       localStorage.removeItem('teitosSolicitudId')
+
       setMensaje('Solicitud retirada correctamente')
     } catch (e) {
       setError(e.message)
@@ -130,95 +140,181 @@ export default function MiSolicitud() {
   }
 
   return (
-    <main style={{ padding: '40px 5%', maxWidth: 850, margin: 'auto' }}>
-      <h1>Mi solicitud</h1>
-      <p>Consulta, modifica o retira tu solicitud.</p>
+    <main className="pagina-mi-solicitud">
+      <div className="contenedor-mi-solicitud">
 
-      <label htmlFor="id-solicitud">Identificador de solicitud</label>
+        {/* Navegación superior */}
+        <div className="navegacion-mi-solicitud">
+          <Link to="/" className="boton-volver-mi-solicitud">
+            <span aria-hidden="true">←</span>
+            Volver al inicio
+          </Link>
 
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <input
-          id="id-solicitud"
-          value={id}
-          onChange={e => setId(e.target.value)}
-          placeholder="ID de solicitud"
-        />
+          <span className="marca-mi-solicitud">
+            TEITOS · PORTAL DE VIVIENDA
+          </span>
+        </div>
 
-        <button
-          type="button"
-          onClick={buscarSolicitud}
-          disabled={cargando || !id.trim()}
-        >
-          Buscar
-        </button>
-      </div>
+        {/* Encabezado */}
+        <header className="encabezado-mi-solicitud">
+          <h1>Mi solicitud</h1>
+          <p>Consulta, modifica o retira tu solicitud de vivienda.</p>
+        </header>
 
-      {cargando && <p role="status">Cargando...</p>}
-      {error && <p role="alert" style={{ color: '#b42318' }}>{error}</p>}
-      {mensaje && <p role="status">{mensaje}</p>}
+        {/* Buscar solicitud */}
+        <section className="tarjeta-mi-solicitud">
+          <h2>Buscar solicitud</h2>
 
-      {solicitud && (
-        <section style={{ marginTop: 30 }}>
-          <h2>Datos de la solicitud</h2>
+          <div className="buscar-mi-solicitud">
+            <div className="campo-mi-solicitud">
+              <label htmlFor="id-solicitud">
+                Identificador de solicitud
+              </label>
 
-          <p><strong>ID:</strong> {solicitud.id}</p>
-          <p><strong>Convocatoria:</strong> {solicitud.convocatoriaId}</p>
-
-          {!puedeModificar && (
-            <p role="status">
-              Esta convocatoria no está abierta. Puedes consultar
-              o retirar la solicitud, pero no modificarla.
-            </p>
-          )}
-
-          {[
-            ['nombre', 'Nombre'],
-            ['apellidos', 'Apellidos'],
-            ['telefono', 'Teléfono'],
-            ['email', 'Correo electrónico']
-          ].map(([campo, etiqueta]) => (
-            <div key={campo} style={{ marginBottom: 16 }}>
-              <label htmlFor={campo}>{etiqueta}</label>
               <input
-                id={campo}
-                type={campo === 'email' ? 'email' : 'text'}
-                value={solicitud[campo] || ''}
-                disabled={!puedeModificar || cargando}
-                onChange={e => actualizarCampo(campo, e.target.value)}
-                style={{ display: 'block', width: '100%', maxWidth: 450 }}
+                id="id-solicitud"
+                value={id}
+                onChange={e => setId(e.target.value)}
+                placeholder="Introduce tu ID"
               />
             </div>
-          ))}
-
-          <h3>Viviendas por orden de preferencia</h3>
-
-          <ol>
-            {(solicitud.viviendas || []).map(viviendaId => (
-              <li key={viviendaId}>Vivienda {viviendaId}</li>
-            ))}
-          </ol>
-
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            {puedeModificar && (
-              <button
-                type="button"
-                onClick={guardarCambios}
-                disabled={cargando}
-              >
-                Guardar cambios
-              </button>
-            )}
 
             <button
               type="button"
-              onClick={retirarSolicitud}
-              disabled={cargando}
+              className="boton-mi-solicitud"
+              onClick={buscarSolicitud}
+              disabled={cargando || !id.trim()}
             >
-              Retirar solicitud
+              {cargando ? 'Cargando...' : 'Buscar'}
             </button>
           </div>
         </section>
-      )}
+
+        {cargando && (
+          <p role="status">Cargando...</p>
+        )}
+
+        {error && (
+          <p
+            role="alert"
+            className="mensaje-mi-solicitud error-mi-solicitud"
+          >
+            {error}
+          </p>
+        )}
+
+        {mensaje && (
+          <p
+            role="status"
+            className="mensaje-mi-solicitud exito-mi-solicitud"
+          >
+            {mensaje}
+          </p>
+        )}
+
+        {/* Datos de la solicitud */}
+        {solicitud && (
+          <section className="tarjeta-mi-solicitud">
+            <h2>Datos de la solicitud</h2>
+
+            <div className="info-mi-solicitud">
+              <span>
+                <strong>ID:</strong> {solicitud.id}
+              </span>
+
+              <span>
+                <strong>Convocatoria:</strong>{' '}
+                {solicitud.convocatoriaId}
+              </span>
+
+              <span>
+                {puedeModificar
+                  ? 'Convocatoria abierta'
+                  : 'Convocatoria no abierta'}
+              </span>
+            </div>
+
+            {!puedeModificar && (
+              <p role="status">
+                Puedes consultar o retirar esta solicitud,
+                pero no modificarla.
+              </p>
+            )}
+
+            {/* Formulario de modificación */}
+            <div className="grid-mi-solicitud">
+              {[
+                ['nombre', 'Nombre'],
+                ['apellidos', 'Apellidos'],
+                ['telefono', 'Teléfono'],
+                ['email', 'Correo electrónico']
+              ].map(([campo, etiqueta]) => (
+                <div
+                  className="campo-mi-solicitud"
+                  key={campo}
+                >
+                  <label htmlFor={campo}>
+                    {etiqueta}
+                  </label>
+
+                  <input
+                    id={campo}
+                    type={
+                      campo === 'email'
+                        ? 'email'
+                        : campo === 'telefono'
+                          ? 'tel'
+                          : 'text'
+                    }
+                    value={solicitud[campo] || ''}
+                    disabled={!puedeModificar || cargando}
+                    onChange={e =>
+                      actualizarCampo(campo, e.target.value)
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Viviendas seleccionadas */}
+            <h3>Viviendas por orden de preferencia</h3>
+
+            <ol className="lista-viviendas-mi-solicitud">
+              {(solicitud.viviendas || []).map(
+                (viviendaId, indice) => (
+                  <li key={viviendaId}>
+                    <strong>{indice + 1}.</strong>{' '}
+                    Vivienda {viviendaId}
+                  </li>
+                )
+              )}
+            </ol>
+
+            {/* Botones */}
+            <div className="acciones-mi-solicitud">
+              <button
+                type="button"
+                className="boton-mi-solicitud boton-peligro-mi-solicitud"
+                onClick={retirarSolicitud}
+                disabled={cargando}
+              >
+                Retirar solicitud
+              </button>
+
+              {puedeModificar && (
+                <button
+                  type="button"
+                  className="boton-mi-solicitud"
+                  onClick={guardarCambios}
+                  disabled={cargando}
+                >
+                  Guardar cambios
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+      </div>
     </main>
   )
 }

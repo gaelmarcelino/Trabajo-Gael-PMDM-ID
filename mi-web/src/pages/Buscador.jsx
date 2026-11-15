@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { cumpleRequisitosAcceso } from '../../reglas/acceso'
 import '../styles/Buscador.css'
+import { obtenerViviendasConSenal } from '../../api/solicitudes'
+
 
 const POR_PAGINA = 12
 

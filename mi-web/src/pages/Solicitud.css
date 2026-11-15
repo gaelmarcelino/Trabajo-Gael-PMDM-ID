@@ -101,3 +101,204 @@
     font-size: 29px;
   }
 }
+
+
+.modal-solicitud {
+  max-width: min(92vw, 520px);
+  width: 100%;
+  padding: 28px;
+  border: 1px solid #bdcdc2;
+  border-radius: 16px;
+  color: #17324d;
+}
+
+.modal-solicitud::backdrop {
+  background: rgb(12 28 35 / 65%);
+}
+
+.modal-solicitud button:focus-visible,
+.formulario-solicitud button:focus-visible {
+  outline: 3px solid #17324d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 390px) {
+  .formulario-solicitud {
+    padding: 16px;
+  }
+
+  .modal-solicitud {
+    padding: 18px;
+  }
+}
+
+
+
+.seccion-anadir-viviendas {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #e2eae6;
+}
+
+.cabecera-anadir-viviendas h3 {
+  margin: 0 0 8px;
+  color: #17324d;
+  font-size: 21px;
+}
+
+.cabecera-anadir-viviendas p {
+  color: #687b87;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.label-buscar-vivienda {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #17324d;
+}
+
+.input-buscar-vivienda {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #cbd8d2;
+  border-radius: 9px;
+  background: white;
+  color: #17324d;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.input-buscar-vivienda:focus-visible {
+  outline: 3px solid #8dd3bf;
+  outline-offset: 2px;
+}
+
+.contador-viviendas {
+  margin: 18px 0;
+  color: #687b87;
+  font-size: 13px;
+}
+
+.grid-anadir-viviendas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.tarjeta-anadir-vivienda {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce8e2;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(20, 60, 45, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.info-anadir-vivienda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icono-vivienda {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf4f0;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.info-anadir-vivienda h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  color: #17324d;
+}
+
+.info-anadir-vivienda p {
+  margin: 0;
+  color: #287e68;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.boton-anadir-vivienda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  background: #247a63;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-anadir-vivienda:hover {
+  background: #195c4b;
+}
+
+.boton-anadir-vivienda:focus-visible,
+.paginacion-anadir-viviendas button:focus-visible {
+  outline: 3px solid #17324d;
+  outline-offset: 3px;
+}
+
+.paginacion-anadir-viviendas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.paginacion-anadir-viviendas button {
+  padding: 10px 16px;
+  border: 1px solid #cbd8d2;
+  border-radius: 8px;
+  background: white;
+  color: #247a63;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginacion-anadir-viviendas button:hover:not(:disabled) {
+  background: #eaf4f0;
+}
+
+.paginacion-anadir-viviendas button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paginacion-anadir-viviendas span {
+  font-size: 14px;
+  color: #687b87;
+}
+
+@media (max-width: 600px) {
+  .grid-anadir-viviendas {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-anadir-vivienda {
+    padding: 15px;
+  }
+
+  .paginacion-anadir-viviendas {
+    gap: 10px;
+  }
+}
