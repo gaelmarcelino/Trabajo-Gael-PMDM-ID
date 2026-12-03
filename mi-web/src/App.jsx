@@ -9,6 +9,8 @@ import Pie from './components/Pie.jsx'
 import Solicitud from './pages/Solicitud.jsx'
 import MiSolicitud from './pages/MiSolicitud.jsx'
 import { SolicitudProvider } from './context/SolicitudContext.jsx'
+import Login from './pages/Login.jsx'
+import Registro from './pages/Registro.jsx'
 function NoEncontrada() {
   return (
     <main style={{ padding: '48px 5%', color: '#17324d' }}>
@@ -29,6 +31,8 @@ function App() {
         <Route path="/solicitud" element={<Solicitud />} />
         <Route path="/mi-solicitud" element={<MiSolicitud />} />
         <Route path="/viviendas/:id" element={<DetalleVivienda />} />
+        <Route path="/login" element={<Login />} />
+<Route path="/registro" element={<Registro />} />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
       <Pie />

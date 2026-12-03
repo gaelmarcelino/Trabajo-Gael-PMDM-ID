@@ -1,0 +1,67 @@
+.pagina-login {
+  max-width: 420px;
+  margin: 70px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pagina-login h1 {
+  color: #24674e;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pagina-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pagina-login label {
+  font-weight: 600;
+}
+
+.pagina-login input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.pagina-login button {
+  background: #24674e;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.pagina-login button:hover {
+  background: #194c39;
+}
+
+.pagina-login p {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pagina-login a {
+  color: #24674e;
+  font-weight: bold;
+}
+.pagina-login .boton-google {
+  width: 100%;
+  background: white;
+  color: #333;
+  border: 1px solid #ccc;
+  margin-top: 20px;
+}
+
+.pagina-login .boton-google:hover {
+  background: #f2f2f2;
+}

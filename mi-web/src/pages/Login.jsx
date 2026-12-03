@@ -1,0 +1,84 @@
+import { useState } from 'react'
+import { useNavigate, Link } from 'react-router'
+import { supabase } from '../lib/supabase'
+import '../styles/Login.css'
+
+function Login() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
+
+  async function iniciarSesion(e) {
+    e.preventDefault()
+    setError('')
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    })
+
+    if (error) {
+      setError(error.message)
+    } else {
+      navigate('/')
+    }
+  }
+
+  async function iniciarSesionGoogle() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin + '/'
+    }
+  })
+
+  if (error) {
+    setError(error.message)
+  }
+}
+
+  return (
+    <div className="pagina-login">
+      <h1>Iniciar sesión en Teitos</h1>
+
+      <form onSubmit={iniciarSesion}>
+        <label>Correo electrónico</label>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <p>
+  ¿No tienes cuenta?
+  <Link to="/registro"> Registrarse</Link>
+</p>
+
+<button
+  type="button"
+  className="boton-google"
+  onClick={iniciarSesionGoogle}
+>
+  Iniciar sesión con Google
+</button>
+
+        <label>Contraseña</label>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+
+        <button type="submit">
+          Iniciar sesión
+        </button>
+
+        {error && <p>{error}</p>}
+      </form>
+    </div>
+  )
+}
+
+export default Login
