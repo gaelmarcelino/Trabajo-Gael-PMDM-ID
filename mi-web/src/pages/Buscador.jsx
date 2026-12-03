@@ -38,19 +38,11 @@ function Buscador() {
         setCargando(true)
         setError(false)
 
-        const respuesta = await fetch(
-          'http://localhost:3001/viviendas',
-          { signal: controlador.signal },
-        )
-
-        if (!respuesta.ok) {
-          throw new Error('No se pudieron cargar las viviendas')
-        }
-
-        const datos = await respuesta.json()
+        const datos = await obtenerViviendasConSenal(controlador.signal)
         setViviendas(datos)
       } catch (err) {
-        if (err.name !== 'AbortError') {
+        if (!controlador.signal.aborted && err.name !== 'AbortError') {
+          console.error('Error al cargar viviendas:', err)
           setError(true)
         }
       } finally {
@@ -374,7 +366,7 @@ function Buscador() {
             <h2>No se han podido cargar las viviendas</h2>
 
             <p>
-              Comprueba que la API esté activa en el puerto 3001.
+              Comprueba la conexión con Supabase.
             </p>
 
             <button

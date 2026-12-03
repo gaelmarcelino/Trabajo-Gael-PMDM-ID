@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import './DetalleVivienda.css'
+import { obtenerVivienda } from '../../api/solicitudes'
 
 function DetalleVivienda() {
   const { id } = useParams()
@@ -17,16 +18,9 @@ function DetalleVivienda() {
         setCargando(true)
         setError('')
 
-        const respuesta = await fetch(
-          `http://localhost:3001/viviendas/${id}`
-        )
-
-        if (!respuesta.ok) {
-          throw new Error('No se ha encontrado esta vivienda.')
-        }
-
-        const datos = await respuesta.json()
+        const datos = await obtenerVivienda(id)
         setVivienda(datos)
+
       } catch (err) {
         setError(
           err.message || 'No se han podido cargar los datos.'
@@ -37,7 +31,7 @@ function DetalleVivienda() {
     }
 
     cargarVivienda()
-  }, [id])
+}, [id])
 
   if (cargando) {
     return (
