@@ -26,17 +26,17 @@ function Login() {
   }
 
   async function iniciarSesionGoogle() {
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: window.location.origin + '/'
-    }
-  })
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin + '/'
+      }
+    })
 
-  if (error) {
-    setError(error.message)
+    if (error) {
+      setError(error.message)
+    }
   }
-}
 
   return (
     <div className="pagina-login">
@@ -50,22 +50,6 @@ function Login() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-        <p>
-  ¿No tienes cuenta?
-  <Link to="/registro"> Registrarse</Link>
-</p>
-
-<button
-  type="button"
-  className="boton-google"
-  onClick={iniciarSesionGoogle}
->
-  <img
-    src="https://www.google.com/favicon.ico"
-    alt=""
-  />
-  Iniciar sesión con Google
-</button>
 
         <label>Contraseña</label>
         <input
@@ -79,6 +63,25 @@ function Login() {
           Iniciar sesión
         </button>
 
+        
+
+        <button
+          type="button"
+          className="boton-google"
+          onClick={iniciarSesionGoogle}
+        >
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt=""
+          />
+          Iniciar sesión con Google
+        </button>
+
+        <p>
+          ¿No tienes cuenta?
+          <Link to="/registro"> Registrarse</Link>
+        </p>
+
         {error && <p>{error}</p>}
       </form>
     </div>
@@ -86,3 +89,4 @@ function Login() {
 }
 
 export default Login
+
