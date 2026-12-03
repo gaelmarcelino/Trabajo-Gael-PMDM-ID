@@ -16,29 +16,29 @@ export function useSolicitud() {
     setError(null)
 
     try {
-      // Obtener las viviendas seleccionadas
+      
       const ids = datos.viviendas
 
       if (!Array.isArray(ids) || ids.length === 0) {
         throw new Error('Debes seleccionar al menos una vivienda')
       }
 
-      // Evitar viviendas repetidas
+      
       const idsTexto = ids.map(id => String(id))
 
       if (new Set(idsTexto).size !== idsTexto.length) {
         throw new Error('No puedes seleccionar viviendas repetidas')
       }
 
-      // Consultar cada vivienda en la API
+      
       const viviendas = await Promise.all(
         idsTexto.map(id => obtenerVivienda(id))
       )
 
-      // La primera vivienda determina la convocatoria
+      
       const convocatoriaId = viviendas[0].convocatoriaId
 
-      // Consultar las convocatorias
+      
       const convocatorias = await obtenerConvocatorias()
 
       const convocatoria = convocatorias.find(
@@ -53,7 +53,7 @@ export function useSolicitud() {
         throw new Error('La convocatoria no está abierta')
       }
 
-      // Comprobar todas las viviendas
+      
       for (const vivienda of viviendas) {
 
         if (String(vivienda.convocatoriaId) !== String(convocatoriaId)) {
@@ -82,7 +82,7 @@ export function useSolicitud() {
         }
       }
 
-      // Guardar todas las viviendas en el orden elegido
+      
       const solicitudCompleta = {
         ...datos,
         viviendaId: idsTexto[0],
