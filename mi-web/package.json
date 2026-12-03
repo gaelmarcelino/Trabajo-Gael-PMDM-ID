@@ -4,15 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-  "dev": "vite",
-  "api": "json-server db.json --port 3001",
-  "start": "concurrently -k \"npm:dev\" \"npm:api\"",
-  "build": "vite build",
-  "lint": "oxlint",
-  "preview": "vite preview",
-  "reset-datos": "node scripts/reset-datos.js"
-},
+    "dev": "vite",
+    "api": "json-server db.json --port 3001",
+    "start": "concurrently -k \"npm:dev\" \"npm:api\"",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "reset-datos": "node scripts/reset-datos.js"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.1"
