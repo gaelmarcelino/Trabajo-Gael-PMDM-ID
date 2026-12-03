@@ -1,5 +1,6 @@
 
 import { API_URL } from './config'
+import { supabase } from '../src/lib/supabase'
 
 export async function guardarSolicitud(solicitud) {
   const respuesta = await fetch(`${API_URL}/solicitudes`, {
@@ -17,32 +18,56 @@ export async function guardarSolicitud(solicitud) {
   return await respuesta.json()
 }
 export async function obtenerVivienda(id) {
-  const respuesta = await fetch(`${API_URL}/viviendas/${id}`)
+  const { data, error } = await supabase
+    .from('viviendas')
+    .select('*')
+    .eq('id', id)
+    .single()
 
-  if (!respuesta.ok) {
-    throw new Error('No se pudo obtener la vivienda')
+  if (error) {
+    throw new Error(error.message)
   }
 
-  return await respuesta.json()
+  return data
 }
 export async function obtenerConvocatorias() {
-  const respuesta = await fetch(`${API_URL}/convocatorias`)
+  const { data, error } = await supabase
+    .from('convocatorias')
+    .select('*')
+    .order('id')
 
-  if (!respuesta.ok) {
-    throw new Error('No se pudieron obtener las convocatorias')
+  if (error) {
+    throw new Error(error.message)
   }
 
-  return await respuesta.json()
+  return data
 }
 
 export async function obtenerViviendas() {
-  const respuesta = await fetch(`${API_URL}/viviendas`)
+  const viviendas = []
+  let inicio = 0
 
-  if (!respuesta.ok) {
-    throw new Error('No se pudieron obtener las viviendas')
+  while (true) {
+    const { data, error } = await supabase
+      .from('viviendas')
+      .select('*')
+      .order('id')
+      .range(inicio, inicio + 499)
+
+    if (error) {
+      throw new Error(error.message)
+    }
+
+    viviendas.push(...data)
+
+    if (data.length < 500) {
+      break
+    }
+
+    inicio += 500
   }
 
-  return await respuesta.json()
+  return viviendas
 }
 
 export async function obtenerSolicitud(id) {
@@ -84,12 +109,30 @@ export async function eliminarSolicitud(id) {
 }
 
 export async function obtenerViviendasConSenal(signal) {
-  const respuesta = await fetch(`${API_URL}/viviendas`, { signal })
+  const viviendas = []
+  let inicio = 0
 
-  if (!respuesta.ok) {
-    throw new Error('No se pudieron cargar las viviendas')
+  while (true) {
+    const { data, error } = await supabase
+      .from('viviendas')
+      .select('*')
+      .order('id')
+      .range(inicio, inicio + 499)
+      .abortSignal(signal)
+
+    if (error) {
+      throw new Error(error.message)
+    }
+
+    viviendas.push(...data)
+
+    if (data.length < 500) {
+      break
+    }
+
+    inicio += 500
   }
 
-  return respuesta.json()
+  return viviendas
 }
 
