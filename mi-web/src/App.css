@@ -1007,3 +1007,243 @@ a:focus-visible {
   white-space: nowrap;
   cursor: pointer;
 }
+
+.contenedor-cuenta {
+  position: relative;
+}
+
+.boton-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #256b55;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 18px 8px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.boton-usuario:hover {
+  background: #1b5140;
+}
+
+.avatar-usuario,
+.avatar-inicial {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5f1eb;
+  color: #256b55;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.flecha-cuenta {
+  font-size: 15px;
+  margin-left: 4px;
+}
+
+.menu-cuenta {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 270px;
+  max-width: 90vw;
+  background: white;
+  border: 1px solid #e3e8e5;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  z-index: 9999;
+}
+
+.informacion-cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+.informacion-cuenta strong {
+  color: #193449;
+  font-size: 16px;
+}
+
+.informacion-cuenta span {
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.informacion-cuenta small {
+  color: #256b55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.separador-cuenta {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 8px 0;
+}
+
+.opcion-cuenta {
+  display: block;
+  padding: 12px;
+  color: #193449;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.opcion-cuenta:hover {
+  background: #f0f5f2;
+}
+
+.boton-cerrar-sesion {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.boton-cerrar-sesion:hover {
+  background: #fef2f2;
+}
+
+.contenedor-cuenta {
+  position: relative;
+}
+
+.boton-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #256b55;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 18px 8px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.boton-usuario:hover {
+  background: #1b5140;
+}
+
+.avatar-usuario,
+.avatar-inicial {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5f1eb;
+  color: #256b55;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.flecha-cuenta {
+  font-size: 15px;
+  margin-left: 4px;
+}
+
+.menu-cuenta {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 270px;
+  max-width: 90vw;
+  background: white;
+  border: 1px solid #e3e8e5;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  z-index: 9999;
+}
+
+.informacion-cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+.informacion-cuenta strong {
+  color: #193449;
+  font-size: 16px;
+}
+
+.informacion-cuenta span {
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.informacion-cuenta small {
+  color: #256b55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.separador-cuenta {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 8px 0;
+}
+
+.opcion-cuenta {
+  display: block;
+  padding: 12px;
+  color: #193449;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.opcion-cuenta:hover {
+  background: #f0f5f2;
+}
+
+.boton-cerrar-sesion {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.boton-cerrar-sesion:hover {
+  background: #fef2f2;
+}

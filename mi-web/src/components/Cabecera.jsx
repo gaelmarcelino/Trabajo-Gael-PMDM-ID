@@ -10,6 +10,7 @@ function Cabecera() {
   const [errorSesion, setErrorSesion] = useState('')
   const [menuAbierto, setMenuAbierto] = useState(false)
 
+  // Detectar la sesión del usuario
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange(
       (_evento, sesion) => {
@@ -21,6 +22,37 @@ function Cabecera() {
     return () => data.subscription.unsubscribe()
   }, [])
 
+  // Limpiar los errores de autenticación de la URL
+  useEffect(() => {
+    const url = new URL(window.location.href)
+
+    if (
+      url.searchParams.has('error') ||
+      url.searchParams.has('error_code') ||
+      url.searchParams.has('error_description')
+    ) {
+      console.error(
+        'Error de autenticación:',
+        url.searchParams.get('error_code')
+      )
+
+      url.searchParams.delete('error')
+      url.searchParams.delete('error_code')
+      url.searchParams.delete('error_description')
+
+      window.history.replaceState(
+        window.history.state,
+        '',
+        url.pathname + url.search + url.hash
+      )
+
+      setErrorSesion(
+        'No se pudo completar el último intento de inicio de sesión.'
+      )
+    }
+  }, [])
+
+  // Cerrar sesión
   async function cerrarSesion() {
     setCerrandoSesion(true)
     setErrorSesion('')
@@ -37,12 +69,14 @@ function Cabecera() {
     }
   }
 
+  // Obtener el nombre del usuario
   const nombreUsuario =
     usuario?.user_metadata?.full_name ||
     usuario?.user_metadata?.name ||
     usuario?.email?.split('@')[0] ||
     'Mi cuenta'
 
+  // Obtener la foto de perfil
   const fotoUsuario =
     usuario?.user_metadata?.avatar_url ||
     usuario?.user_metadata?.picture
@@ -101,7 +135,7 @@ function Cabecera() {
             <button
               type="button"
               className="boton-usuario"
-              onClick={() => setMenuAbierto(!menuAbierto)}
+              onClick={() => setMenuAbierto(anterior => !anterior)}
               aria-expanded={menuAbierto}
             >
 
@@ -112,9 +146,9 @@ function Cabecera() {
                   className="avatar-usuario"
                 />
               ) : (
-                <div className="avatar-inicial">
+                <span className="avatar-inicial">
                   {nombreUsuario.charAt(0).toUpperCase()}
-                </div>
+                </span>
               )}
 
               <span>{nombreUsuario.split(' ')[0]}</span>
@@ -157,10 +191,6 @@ function Cabecera() {
                     : 'Cerrar sesión'}
                 </button>
 
-                {errorSesion && (
-                  <span role="alert">{errorSesion}</span>
-                )}
-
               </div>
             )}
 
@@ -174,6 +204,20 @@ function Cabecera() {
 
         )}
 
+        {errorSesion && (
+          <div className="error-sesion" role="alert">
+            <span>{errorSesion}</span>
+
+            <button
+              type="button"
+              onClick={() => setErrorSesion('')}
+              aria-label="Cerrar aviso"
+            >
+              ×
+            </button>
+          </div>
+        )}
+
       </div>
 
     </header>
@@ -181,4 +225,3 @@ function Cabecera() {
 }
 
 export default Cabecera
-
