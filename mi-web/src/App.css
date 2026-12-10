@@ -986,3 +986,24 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.cuenta-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.correo-cuenta {
+  max-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.cuenta-cabecera .boton {
+  border: 0;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}

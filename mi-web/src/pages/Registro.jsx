@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import '../styles/Login.css'
 
@@ -8,6 +8,8 @@ function Registro() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+
+  const navigate = useNavigate()
 
   async function registrarUsuario(e) {
     e.preventDefault()
@@ -21,10 +23,10 @@ function Registro() {
 
     if (error) {
       setError(error.message)
+    } else if (data.session) {
+      navigate('/', { replace: true })
     } else {
-      setMensaje(data.session
-        ? 'Cuenta creada correctamente.'
-        : 'Revisa tu correo para confirmar tu cuenta.')
+      setMensaje('Revisa tu correo para confirmar tu cuenta.')
     }
   }
 
@@ -55,7 +57,7 @@ function Registro() {
         </button>
 
         {error && <p>{error}</p>}
-        {mensaje && <p>{mensaje}</p>}
+        {mensaje && <p role="status">{mensaje}</p>}
       </form>
 
       <p>
