@@ -1,5 +1,6 @@
+
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useLocation } from 'react-router'
 import { supabase } from '../lib/supabase'
 import '../styles/Login.css'
 
@@ -10,6 +11,9 @@ function Registro() {
   const [mensaje, setMensaje] = useState('')
 
   const navigate = useNavigate()
+  const location = useLocation()
+
+  const desde = location.state?.desde || '/'
 
   async function registrarUsuario(e) {
     e.preventDefault()
@@ -18,13 +22,16 @@ function Registro() {
 
     const { data, error } = await supabase.auth.signUp({
       email,
-      password
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + desde
+      }
     })
 
     if (error) {
       setError(error.message)
     } else if (data.session) {
-      navigate('/', { replace: true })
+      navigate(desde, { replace: true })
     } else {
       setMensaje('Revisa tu correo para confirmar tu cuenta.')
     }
@@ -62,7 +69,9 @@ function Registro() {
 
       <p>
         ¿Ya tienes cuenta?
-        <Link to="/login"> Iniciar sesión</Link>
+        <Link to="/login" state={{ desde }}>
+          {' '}Iniciar sesión
+        </Link>
       </p>
     </div>
   )
