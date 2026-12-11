@@ -11,6 +11,8 @@ import MiSolicitud from './pages/MiSolicitud.jsx'
 import { SolicitudProvider } from './context/SolicitudContext.jsx'
 import Login from './pages/Login.jsx'
 import Registro from './pages/Registro.jsx'
+import RutaProtegida from './components/RutaProtegida.jsx'
+
 function NoEncontrada() {
   return (
     <main style={{ padding: '48px 5%', color: '#17324d' }}>
@@ -23,22 +25,46 @@ function NoEncontrada() {
 
 function App() {
   return (
-  <SolicitudProvider>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/viviendas" element={<Buscador />} />
-        <Route path="/solicitud" element={<Solicitud />} />
-        <Route path="/mi-solicitud" element={<MiSolicitud />} />
-        <Route path="/viviendas/:id" element={<DetalleVivienda />} />
-        <Route path="/login" element={<Login />} />
-<Route path="/registro" element={<Registro />} />
-        <Route path="*" element={<NoEncontrada />} />
-      </Routes>
-      <Pie />
-    </BrowserRouter>
-  </SolicitudProvider>
-)
+    <SolicitudProvider>
+      <BrowserRouter>
+        <Routes>
+
+          <Route path="/" element={<Inicio />} />
+
+          <Route path="/viviendas" element={<Buscador />} />
+
+          <Route path="/viviendas/:id" element={<DetalleVivienda />} />
+
+          <Route
+            path="/solicitud"
+            element={
+              <RutaProtegida>
+                <Solicitud />
+              </RutaProtegida>
+            }
+          />
+
+          <Route
+            path="/mi-solicitud"
+            element={
+              <RutaProtegida>
+                <MiSolicitud />
+              </RutaProtegida>
+            }
+          />
+
+          <Route path="/login" element={<Login />} />
+
+          <Route path="/registro" element={<Registro />} />
+
+          <Route path="*" element={<NoEncontrada />} />
+
+        </Routes>
+
+        <Pie />
+      </BrowserRouter>
+    </SolicitudProvider>
+  )
 }
 
 export default App
