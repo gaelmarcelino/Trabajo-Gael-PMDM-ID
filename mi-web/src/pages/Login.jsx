@@ -1,5 +1,6 @@
+
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router'
+import { useNavigate, useLocation, Link } from 'react-router'
 import { supabase } from '../lib/supabase'
 import '../styles/Login.css'
 
@@ -8,6 +9,9 @@ function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const navigate = useNavigate()
+  const location = useLocation()
+
+  const desde = location.state?.desde || '/'
 
   async function iniciarSesion(e) {
     e.preventDefault()
@@ -21,15 +25,17 @@ function Login() {
     if (error) {
       setError(error.message)
     } else {
-      navigate('/')
+      navigate(desde, { replace: true })
     }
   }
 
   async function iniciarSesionGoogle() {
+    setError('')
+
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin + '/'
+        redirectTo: window.location.origin + desde
       }
     })
 
@@ -63,8 +69,6 @@ function Login() {
           Iniciar sesión
         </button>
 
-        
-
         <button
           type="button"
           className="boton-google"
@@ -79,7 +83,9 @@ function Login() {
 
         <p>
           ¿No tienes cuenta?
-          <Link to="/registro"> Registrarse</Link>
+          <Link to="/registro" state={{ desde }}>
+            {' '}Registrarse
+          </Link>
         </p>
 
         {error && <p>{error}</p>}
@@ -89,4 +95,3 @@ function Login() {
 }
 
 export default Login
-
